@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
@@ -9,28 +10,40 @@ export async function GET(request: Request) {
     return NextResponse.json([]);
   }
 
-  const cleanQuery = q.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const keywords = q
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
 
-  if (cleanQuery.length === 0) {
+  if (keywords.length === 0) {
     return NextResponse.json([]);
   }
 
   const products = await prisma.product.findMany({
-    select: { name: true, price: true, images: true, slug: true },
-    take: 50,
+    where: {
+      AND: keywords.map((keyword) => ({
+        name: {
+          contains: keyword,
+          mode: "insensitive",
+        },
+      })),
+    },
+    select: {
+      name: true,
+      price: true,
+      images: true,
+      slug: true,
+    },
+    take: 8,
   });
 
-  const filtered = products
-    .filter((p) =>
-      p.name.toLowerCase().replace(/[^a-z0-9]/g, "").includes(cleanQuery)
-    )
-    .slice(0, 8)
-    .map((p) => ({
-      name: p.name,
-      price: p.price,
-      imageUrl: p.images[0] || "",
-      slug: p.slug,
-    }));
+  const results = products.map((p) => ({
+    name: p.name,
+    price: p.price,
+    imageUrl: p.images[0] || "",
+    slug: p.slug,
+  }));
 
-  return NextResponse.json(filtered);
+  return NextResponse.json(results);
 }
