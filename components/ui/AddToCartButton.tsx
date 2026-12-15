@@ -43,7 +43,7 @@ export default function AddToCartButton({ product, variant }: AddToCartButtonPro
  }, [product, variant, addToCart, openCart]);
   return (
     <Button variant="primary" className="w-full" onClick={handleClick} status={status}>
-      {status === "loading" ? "Adding..." : status === "success" ? "Added!" : `Add to Cart — ${formatPrice(product.price)}`}
+      {status === "loading" ? "Adding..." : status === "success" ? "Added!" : `Add to Cart — ${formatPrice(variant?.price ?? product.price)}`}
     </Button>
   );
 }
