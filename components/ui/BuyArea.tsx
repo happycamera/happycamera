@@ -56,7 +56,7 @@ const selectedVariant = variants.find(
     {variants.length > 0 && (
   <div className="mt-6">
     <p className="mb-3 text-sm font-semibold">
-      Select Colour: {selectedVariant?.color}
+     Select Variation: {selectedVariant?.color}
     </p>
 
     <div className="flex flex-wrap gap-2">
