@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import ProductGalleryBuyArea from "@/components/ui/ProductGalleryBuyArea";
 import ReviewSection from "@/components/ui/ReviewSection";
-import StickyAddToCart from "@/components/ui/StickyAddToCart";
+
 import ProductCard from "@/components/ui/ProductCard";
 
 import type { Metadata } from "next";
@@ -107,7 +107,7 @@ export default async function ProductPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {inStock && <StickyAddToCart product={cartProduct} />}
+  
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:pb-12 pb-24">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-0">
   <ProductGalleryBuyArea
