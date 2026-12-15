@@ -522,13 +522,13 @@ className={cn("mt-1.5", inpClass("freeGifts"))}
             </div>
           </div>
           <div className={cardBase}>
-  <p className={sectionHeader}>Camera Colours & Stock</p>
+  <p className={sectionHeader}>Product Variations</p>
 
   {variants.map((variant, index) => (
     <div key={index} className="mt-4 flex flex-wrap gap-3">
       <input
         type="text"
-        placeholder="Colour (e.g. Black)"
+       placeholder="Variation Name (e.g. Body Only, Black, Lens Kit)"
         value={variant.color}
         onChange={(e) => {
           const updated = [...variants];
@@ -537,7 +537,24 @@ className={cn("mt-1.5", inpClass("freeGifts"))}
         }}
       className={inpClass("color")}
       />
-
+<input
+  type="number"
+  min="0"
+  step="0.01"
+  placeholder="Variation Price (RM)"
+  value={variant.price ?? ""}
+  onChange={(e) => {
+    const updated = [...variants];
+    updated[index] = {
+      ...variant,
+      price: e.target.value === ""
+        ? null
+        : Number(e.target.value),
+    };
+    setVariants(updated);
+  }}
+  className={inpClass("price")}
+/>
       <input
         type="number"
         min="0"
@@ -553,7 +570,20 @@ className={cn("mt-1.5", inpClass("freeGifts"))}
         }}
         className={inpClass("stock")}
       />
-
+<input
+  type="text"
+  placeholder="SKU (Optional)"
+  value={variant.sku ?? ""}
+  onChange={(e) => {
+    const updated = [...variants];
+    updated[index] = {
+      ...variant,
+      sku: e.target.value,
+    };
+    setVariants(updated);
+  }}
+  className={inpClass("sku")}
+/>
       <button
         type="button"
         onClick={() => setVariants(variants.filter((_, i) => i !== index))}
@@ -563,7 +593,7 @@ className={cn("mt-1.5", inpClass("freeGifts"))}
    
 <div className="w-full mt-3">
   <p className="text-sm font-semibold mb-2">
-    Images for {variant.color || "this colour"}
+    Images for {variant.color || "this variation"}
   </p>
   <MultiImageUpload
     images={variant.images ?? []}
@@ -591,7 +621,7 @@ className={cn("mt-1.5", inpClass("freeGifts"))}
   }
   className="mt-4 rounded-lg bg-black px-4 py-2 text-white"
 >
-  + Add Colour
+  + Add Variation
 </button>
 </div>
 
