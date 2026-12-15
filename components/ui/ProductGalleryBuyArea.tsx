@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Gallery from "@/components/ui/Gallery";
 import BuyArea from "@/components/ui/BuyArea";
+import StickyAddToCart from "@/components/ui/StickyAddToCart";
 import type { ProductCardProps } from "@/types";
 import { formatPrice } from "@/lib/format";
 interface Variant {
@@ -91,5 +92,13 @@ return (
   buyAreaTarget
 )}
    </div>
+  {(variants.length > 0
+  ? (selectedVariant?.stock ?? 0) > 0
+  : initialStock > 0) && (
+  <StickyAddToCart
+    product={{ ...product, price: displayPrice, stockQuantity: initialStock }}
+    variant={selectedVariant}
+  />
+)}
   );
 }
